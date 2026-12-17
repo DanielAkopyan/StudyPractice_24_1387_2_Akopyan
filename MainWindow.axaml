@@ -4,7 +4,8 @@
         Title="Учёт показателей студента"
         Width="680" Height="540"
         Background="#F4F7FA"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Icon="c:\\Users\User\source\repos\StudyPractice_24_1387_2_Akopyan\Assets\app.ico">
     <DockPanel Margin="0">
         <!-- Главное меню -->
         <Menu DockPanel.Dock="Top" Background="#F0F0F0">
