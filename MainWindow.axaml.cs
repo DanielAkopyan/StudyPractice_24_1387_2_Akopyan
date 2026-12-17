@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿using System.IO;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using System;
@@ -11,6 +12,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LoadSettingsFromFile();
 
     }
     private void MenuClear_Click(object? sender, RoutedEventArgs e)
@@ -34,15 +36,59 @@ public partial class MainWindow : Window
         Close();
     }
 
-    private void MenuSettings_Click(object? sender, RoutedEventArgs e)
+    private async void MenuSettings_Click(object? sender, RoutedEventArgs e)
     {
-        // Заглушка для Этапа 5
+        var settingsWin = new SettingsWindow();
+        await settingsWin.ShowDialog(this);
+        if (settingsWin.IsApplied)
+        {
+            ApplyWindowSettings(settingsWin.SelectedWidth, settingsWin.SelectedBgColor);
+            SaveSettingsToFile(settingsWin.SelectedWidth, settingsWin.SelectedBgColor);
+        }
     }
 
-    private void MenuAbout_Click(object? sender, RoutedEventArgs e)
+    private void ApplyWindowSettings(int width, string colorName)
     {
-        // Заглушка для Этапа 5
+        this.Width = width;
+        this.Background = colorName == "LightGray" ? Brushes.LightGray : Brushes.White;
     }
+
+    private void SaveSettingsToFile(int width, string colorName)
+    {
+        try
+        {
+            using var writer = new StreamWriter("settings.txt", append: false);
+            writer.WriteLine($"{width};{colorName}");
+        }
+        catch (Exception ex)
+        {
+            ShowError($"Ошибка сохранения настроек: {ex.Message}");
+        }
+    }
+
+    private void LoadSettingsFromFile()
+    {
+        if (!File.Exists("settings.txt")) return;
+        try
+        {
+            using var reader = new StreamReader("settings.txt");
+            string? line = reader.ReadLine();
+            if (!string.IsNullOrWhiteSpace(line))
+            {
+                string[] parts = line.Split(';');
+                if (parts.Length == 2 && int.TryParse(parts[0], out int w))
+                    ApplyWindowSettings(w, parts[1]);
+            }
+        }
+        catch { }
+    }
+
+    private async void MenuAbout_Click(object? sender, RoutedEventArgs e)
+    {
+        var aboutWin = new AboutWindow();
+        await aboutWin.ShowDialog(this);
+    }
+
 
     private void Calculate_Click(object? sender, RoutedEventArgs e)
     {
