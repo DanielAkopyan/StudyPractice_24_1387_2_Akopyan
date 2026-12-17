@@ -11,6 +11,37 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+    }
+    private void MenuClear_Click(object? sender, RoutedEventArgs e)
+    {
+        SurnameTextBox.Text = string.Empty;
+        WeightTextBox.Text = string.Empty;
+        HeightTextBox.Text = string.Empty;
+        BmiRadioButton.IsChecked = true;
+        ExplanationCheckBox.IsChecked = false;
+        ResultTextBlock.Foreground = Brushes.Blue;
+        ResultTextBlock.Text = "Поля очищены. Введите новые данные.";
+    }
+
+    private void ToggleToolBar_Click(object? sender, RoutedEventArgs e)
+    {
+        ToolBarPanel.IsVisible = !ToolBarPanel.IsVisible;
+    }
+
+    private void MenuExit_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void MenuSettings_Click(object? sender, RoutedEventArgs e)
+    {
+        // Заглушка для Этапа 5
+    }
+
+    private void MenuAbout_Click(object? sender, RoutedEventArgs e)
+    {
+        // Заглушка для Этапа 5
     }
 
     private void Calculate_Click(object? sender, RoutedEventArgs e)
