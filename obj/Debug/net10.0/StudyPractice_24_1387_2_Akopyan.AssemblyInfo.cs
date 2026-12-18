@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StudyPractice_24_1387_2_Akopyan")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+06dc4aba7404da36ff96de0cb6dd46002640c464")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d28c0f79a289dc0bac003c68babb8f654c400cac")]
 [assembly: System.Reflection.AssemblyProductAttribute("StudyPractice_24_1387_2_Akopyan")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StudyPractice_24_1387_2_Akopyan")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

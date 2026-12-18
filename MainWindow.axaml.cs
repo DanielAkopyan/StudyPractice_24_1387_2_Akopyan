@@ -123,16 +123,16 @@ public partial class MainWindow : Window
 
         if (BmiRadioButton.IsChecked == true)
         {
-            output = $"Студент: {surname}. ИМТ = {bmi:F2} кг/м²";
+            output = $"Студент: {surname}\nИМТ = {bmi:F2} кг/м²";
         }
         else if (CategoryRadioButton.IsChecked == true)
         {
-            output = $"Студент: {surname}. Категория: {GetBmiCategory(bmi)} (ИМТ = {bmi:F2})";
+            output = $"Студент: {surname}\nКатегория: {GetBmiCategory(bmi)} (ИМТ = {bmi:F2})";
         }
         else
         {
             double ideal = heightCm < 165 ? heightCm - 100 : (heightCm <= 175 ? heightCm - 105 : heightCm - 110);
-            output = $"Студент: {surname}. Рекомендуемый вес: {ideal:F1} кг";
+            output = $"Студент: {surname}\nРекомендуемый вес: {ideal:F1} кг";
         }
 
         if (ExplanationCheckBox.IsChecked == true)
